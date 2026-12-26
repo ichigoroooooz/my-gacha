@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY CHARACTER GACHA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="ssr-flash"></div>
+  <h1>MY CHARACTER GACHA</h1>
+  <p>オリジナルキャラクターガチャ</p>
+
+<div id="gacha-card" class="card" style="display: none;">
+  <div id="card-inner">
+
+    <div id="card-back">
+      <img src="images/cards/back.png" alt="カードの裏面">
+    </div>
+
+    <div id="card-front">
+      <div id="rarity">？？？</div>
+      <div id="gacha-new" class="new-badge" style="display: none;">NEW!</div>
+
+      <div id="character">
+        <div id="character-art">
+          <img id="character-image" src="" alt="">
+        </div>
+      </div>
+
+      <div id="character-name"></div>
+    </div>
+
+  </div>
+  <p id="message"></p>
+</div>
+
+<button id="gacha-button">ガチャを回す！</button>
+<button id="collection-open">コレクションを見る</button>
+<button id="reset-button">データリセット</button>
+
+<div id="collection-screen" style="display: none;">
+
+  <button id="collection-back">ガチャに戻る</button>
+
+  <h2>COLLECTION</h2>
+
+ <p id="collection-count">0 / 40 GET!</p>
+
+<div id="collection-progress">
+  <div id="collection-progress-bar"></div>
+</div>
+<div id="collection-sort">
+  <button class="sort-tab active" data-sort="number">No.順</button>
+  <button class="sort-tab" data-sort="rarity">レアリティ順</button>
+</div>
+  <div id="collection-list"></div>  
+
+</div>
+<div id="card-modal" style="display: none;">
+  <div id="modal-content">
+    <img id="modal-image" src="" alt="">
+    <p id="modal-number"></p>
+    <p id="modal-name"></p>
+  </div>
+</div>
+  <script src="script.js"></script>
+</body>
+</html>
