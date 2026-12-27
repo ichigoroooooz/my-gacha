@@ -53,6 +53,12 @@ let newCharacters = JSON.parse(localStorage.getItem("newCharacters")) || [];
 const button = document.getElementById("gacha-button");
 button.classList.add("title-button");
 
+button.disabled = true;
+
+window.addEventListener("load", function() {
+  button.disabled = false;
+});
+
 const card = document.getElementById("gacha-card");
 const character = document.getElementById("character");
 const characterImage = document.getElementById("character-image");
