@@ -165,19 +165,21 @@ setTimeout(function() {
   outsideName.classList.add("name-show");
 
 }, 600);
-    
+
 // NEWなら一瞬だけ周囲を光らせる
-card.classList.remove("new-glow");
+cardInner.classList.remove("new-glow");
+void cardInner.offsetWidth;
 
 if (isNew) {
-  card.classList.add("new-glow");
+  cardInner.classList.add("new-glow");
 }
-    // SSRだけカード周囲のふわーっ
-    if (selected.rarity === "SSR") {
-      card.classList.remove("glow");
-      void card.offsetWidth;
-      card.classList.add("glow");
-    }
+
+// SSRだけカード周囲のふわーっ
+if (selected.rarity === "SSR") {
+  card.classList.remove("glow");
+  void card.offsetWidth;
+  card.classList.add("glow");
+}
 
     // SSR・SRは表面のラミネート
     if (selected.rarity === "SSR" || selected.rarity === "SR") {
@@ -299,7 +301,8 @@ if (item.name === "ララ桜桃") {
 }
 
 
-    const name = document.createElement("p");
+const name = document.createElement("p");
+name.className = "collection-name";
     name.textContent = isCollected ? item.name : "？？？";
     cardItem.appendChild(name);
 

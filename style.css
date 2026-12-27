@@ -325,9 +325,11 @@ margin-right: auto;
 
 /* 未入手カード */
 .collection-unknown {
-  width: 100%;
-  aspect-ratio: 869 / 1295;
+  width: 95%;
+  aspect-ratio: 1200 / 1800;
   background: #dedee3;
+  margin: 0 auto 16px;
+  transform: translateY(7px);
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -335,6 +337,7 @@ margin-right: auto;
   color: #9999a5;
   font-size: 48px;
   font-weight: bold;
+  box-sizing: border-box;
 }
 
 /* コレクション進捗ゲージ */
@@ -506,23 +509,23 @@ max-height: 75%;
     opacity: 0;
     box-shadow: 0 0 0 rgba(255, 150, 200, 0);
   }
-  40% {
-    opacity: 1;
-    box-shadow:
-      0 0 18px 5px rgba(230, 218, 224, 0.9),
-      0 0 32px 10px rgba(255, 250, 250, 0.8);
-  }
+40% {
+  opacity: 1;
+  box-shadow:
+    0 0 22px 7px rgba(230, 218, 224, 1),
+    0 0 38px 12px rgba(255, 250, 250, 0.9);
+}
   100% {
     opacity: 0;
     box-shadow: 0 0 0 rgba(255, 150, 200, 0);
   }
 }
 
-.card.new-glow::before {
+#card-inner.new-glow::before {
   content: "";
   position: absolute;
-  inset: -8px;
-  border-radius: 15px;
+  inset: 0 0 8px 0;
+  border-radius: 10px;
   pointer-events: none;
   z-index: 10;
   animation: newGlow 0.7s ease-out;
