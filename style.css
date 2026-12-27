@@ -1,6 +1,6 @@
 /* ===== 基本 ===== */
 body {
-  background: #eccdd0;
+  background: #d63333a4;
   color: #333;
 font-family: "Yomogi", sans-serif;
   text-align: center;
@@ -12,15 +12,17 @@ h1 {
 }
 
 button {
-  background: #E0515B;
-  color: white;
+  background: #e7e1e1;
+  color: #d63333a4;
   border: none;
   border-radius: 30px;
   padding: 10px 28px;
   font-size: 16px;
+   font-weight: bold;
   cursor: pointer;
   margin: 4px;
 }
+
 /* ===== カード全体 ===== */
 .card {
  width: 90%;
@@ -108,10 +110,12 @@ button {
 #card-inner.flipped #card-front {
   visibility: visible;
 }
+
 /* ===== メッセージ ===== */
 #message {
   font-weight: bold;
 }
+
 /* カード登場 */
 @keyframes cardAppear {
   from {
@@ -140,12 +144,15 @@ button {
     transform: scale(1);
   }
 }
+
 .card.pop {
   animation: cardPop 0.6s ease-out !important;
 }
+
 .card.show {
   animation: cardAppear 0.65s ease-out;
 }
+
 #ssr-flash {
   position: fixed;
   inset: 0;
@@ -193,6 +200,7 @@ rgba(255, 190, 50, 0.25) 100%
     filter: drop-shadow(0 0 10px rgba(255, 200, 50, 0.25));
   }
 }
+
 /* ラミネート風の斜めの光 */
 #card-front::after {
   content: "";
@@ -231,12 +239,29 @@ rgba(255, 190, 50, 0.25) 100%
     transform: translateX(300%) skewX(-25deg);
     opacity: 0;
   }
+
 }
 #gacha-button,
 #collection-open {
   display: block;
   margin: 15px auto;
 }
+
+#gacha-button {
+  font-size: 22px;
+  padding: 14px 35px;
+}
+
+#gacha-button.title-button {
+  position: relative;
+  top: -70px;
+}
+
+#title-back {
+  display: block;
+  margin: 15px auto;
+}
+
 /* ===== コレクション画面 ===== */
 
 #collection-screen {
@@ -244,10 +269,10 @@ rgba(255, 190, 50, 0.25) 100%
   margin: 40px auto;
 }
 #collection-screen h2 {
-  font-size: 40px;
-  color: #E0515B;
+  font-size: 45px;
+  color: #ffd5e6;
   letter-spacing: 4px;
-  text-shadow: 2px 2px 0 #ffd5e6;
+  text-shadow: 2px 2px 0 #E0515B;
   margin: 25px 0;
 }
 
@@ -255,7 +280,7 @@ rgba(255, 190, 50, 0.25) 100%
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 2px;
-  width: 90%;
+  width: 100%;
   margin: 25px auto;
 }
 
@@ -275,18 +300,19 @@ rgba(255, 190, 50, 0.25) 100%
 
 .collection-image-box img {
   display: block;
-  width: 90%;
+  width: 100%;
   height: auto;
   border-radius: 8px;
   margin-left: auto;
 margin-right: auto;
 }
+
 .collection-card p {
   margin: 2px 0 15px;
   padding: 0;
   font-weight: bold;
-  font-size: 15px;
-  color: #411719;
+  font-size: 17px;
+  color: #331a1a;
 }
 
 /* スマホでは3列 */
@@ -296,6 +322,7 @@ margin-right: auto;
     gap: 2px
   }
 }
+
 /* 未入手カード */
 .collection-unknown {
   width: 100%;
@@ -309,6 +336,7 @@ margin-right: auto;
   font-size: 48px;
   font-weight: bold;
 }
+
 /* コレクション進捗ゲージ */
 #collection-progress {
   width: 80%;
@@ -323,17 +351,21 @@ margin-right: auto;
 #collection-progress-bar {
   width: 0%;
   height: 100%;
-  background: linear-gradient(90deg, #ff5882, #ffb9ce);
+  background: linear-gradient(90deg, #da9fad, #ece2e5);
   border-radius: 20px;
   transition: width 0.5s ease;
 }
+
 /* カード番号 */
 .collection-number {
-  text-align: center;
+  width: 90%;
+  margin: 0 auto;
+  padding-left: 5px;
+  text-align: left;
   font-size: 11px;
-  color: #3f3f3f;
-  margin-bottom: 5px;
+  color: #e7e1e1;
   font-weight: normal;
+  line-height: 1;
 }
 /* ===== カード拡大表示 ===== */
 
@@ -358,6 +390,7 @@ max-height: 75%;
   object-fit: contain;
   border-radius: 10px;
 }
+
 /* 拡大カードの情報 */
 #modal-content {
   text-align: center;
@@ -385,6 +418,7 @@ max-height: 75%;
   font-weight: bold;
   margin: 0;
 }
+
 #modal-reading {
   font-family: "Yomogi", sans-serif;
   font-size: 10px;
@@ -392,6 +426,7 @@ max-height: 75%;
   color: #fff0fb;
   margin: 8px 0 0;
 }
+
 #modal-name ruby {
   ruby-align: center;
 }
@@ -419,30 +454,31 @@ max-height: 75%;
 }
 
 .sort-tab {
- background: #fff0fb;
+ background: #ecd7d7b7;
   border: none;
   border-bottom: 2px solid transparent;
   padding: 8px 12px;
-  color: #E0515B;
+  color: #963a3a7c;
   font-size: 14px;
   cursor: pointer;
 }
 
 .sort-tab.active {
-  background: #E0515B;
-  color: #fff0fb;
-  border-bottom: 2px solid #ac2559;
+  background: #e7e1e1;
+  color: #d63333a4;
+  border-bottom: 2px solid #a02525a4;
   font-weight: bold;
 }
+
 .collection-image-box {
   position: relative;
 }
+
 #collection-sort button {
   padding: 5px 16px;
   font-size: 13px;
   margin: 2px;
 }
-
 
 .new-badge {
   position: absolute;
@@ -456,6 +492,7 @@ max-height: 75%;
   border-radius: 5px;
   z-index: 2; 
 }
+
 #gacha-new {
   top: 15px;
   right: 15px;
@@ -490,9 +527,11 @@ max-height: 75%;
   z-index: 10;
   animation: newGlow 0.7s ease-out;
 }
+
 .card.ssr.glow {
   animation: cardPop 0.6s ease-out, ssrGlow 1.5s ease-out !important;
 }
+
 #reset-button {
   margin: 15px;
   padding: 8px 18px;
@@ -507,12 +546,13 @@ max-height: 75%;
 #reset-button:hover {
   background: #ddd;
 }
+
 #outside-name {
   opacity: 0;
   transform: translateY(10px);
   font-size: 24px;
   font-weight: bold;
-  color: #411719;
+  color: #331a1a;
   margin-top: 2px;
   margin-bottom: 35px;
 }
@@ -529,6 +569,7 @@ max-height: 75%;
     opacity: 1;
   }
 }
+
 #collection-count {
   font-size: 16px;
   font-weight: normal;
@@ -536,13 +577,15 @@ max-height: 75%;
   margin: 15px 0;
   letter-spacing: normal;
 }
+
 #collection-count.complete {
-  font-size: 36px;
-  color: #411719;
+  font-size: 30px;
+  color: #331a1a;
   text-shadow:
     0 0 5px rgba(255, 210, 80, 0.8),
     0 0 15px rgba(255, 190, 50, 0.6);
 }
+
 #gacha-logo {
   display: block;
   width: 600px;
@@ -550,6 +593,7 @@ max-height: 75%;
   height: auto;
   margin: 0 auto 0px;
 }
+
 button,
 input,
 select,

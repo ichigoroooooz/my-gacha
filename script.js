@@ -51,14 +51,15 @@ let collected = JSON.parse(localStorage.getItem("collected")) || [];
 let newCharacters = JSON.parse(localStorage.getItem("newCharacters")) || [];
 
 const button = document.getElementById("gacha-button");
+button.classList.add("title-button");
+
 const card = document.getElementById("gacha-card");
 const character = document.getElementById("character");
-const characterImage = document.getElementById("character-image");  
+const characterImage = document.getElementById("character-image");
 const rarity = document.getElementById("rarity");
 const message = document.getElementById("message");
 const cardInner = document.getElementById("card-inner");
 const backRarity = document.getElementById("back-rarity");
-
 // レアリティ抽選
 function drawRarity() {
   const random = Math.random() * 100;
@@ -188,9 +189,31 @@ if (isNew) {
 
   }, 800);
 }, 800);
-
+button.classList.remove("title-button");
 button.textContent = "もう一回！";
+document.getElementById("title-back").style.display = "block";
 });
+// タイトルに戻る
+const titleBack = document.getElementById("title-back");
+
+titleBack.addEventListener("click", function() {
+card.style.display = "none";
+
+const outsideName = document.getElementById("outside-name");
+outsideName.textContent = "";
+outsideName.classList.remove("name-show");
+
+  button.textContent = "ガチャを回す！";
+  button.disabled = false;
+  button.classList.add("title-button");
+
+  button.style.display = "block";
+  collectionOpen.style.display = "block";
+  titleBack.style.display = "none";
+
+  document.getElementById("gacha-logo").style.display = "block";
+});
+
 // コレクション画面
 const collectionOpen = document.getElementById("collection-open");
 const collectionBack = document.getElementById("collection-back");
