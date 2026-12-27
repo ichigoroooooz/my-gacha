@@ -55,9 +55,13 @@ button.classList.add("title-button");
 
 button.disabled = true;
 
-window.addEventListener("load", function() {
+if (document.readyState === "complete") {
   button.disabled = false;
-});
+} else {
+  window.addEventListener("load", function() {
+    button.disabled = false;
+  });
+}
 
 const card = document.getElementById("gacha-card");
 const character = document.getElementById("character");
