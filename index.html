@@ -5,12 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MY CHARACTER GACHA</title>
-  <link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=Reggae+One&family=WDXL+Lubrifont+JP+N&family=Yomogi&display=swap" rel="stylesheet">  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="ssr-flash"></div>
-  <h1>MY CHARACTER GACHA</h1>
-  <p>オリジナルキャラクターガチャ</p>
+<img src="images/logo.png" id="gacha-logo">
 
 <div id="gacha-card" class="card" style="display: none;">
   <div id="card-inner">
@@ -33,36 +32,42 @@
     </div>
 
   </div>
+  <p id="outside-name"></p>
   <p id="message"></p>
 </div>
 
 <button id="gacha-button">ガチャを回す！</button>
 <button id="collection-open">コレクションを見る</button>
-<button id="reset-button">データリセット</button>
 
 <div id="collection-screen" style="display: none;">
 
-  <button id="collection-back">ガチャに戻る</button>
-
   <h2>COLLECTION</h2>
 
- <p id="collection-count">0 / 40 GET!</p>
+  <p id="collection-count">0 / 44 GET!</p>
 
-<div id="collection-progress">
-  <div id="collection-progress-bar"></div>
-</div>
-<div id="collection-sort">
-  <button class="sort-tab active" data-sort="number">No.順</button>
-  <button class="sort-tab" data-sort="rarity">レアリティ順</button>
-</div>
-  <div id="collection-list"></div>  
+  <div id="collection-progress">
+    <div id="collection-progress-bar"></div>
+  </div>
+
+<button id="collection-back">ガチャに戻る</button>
+  
+  <div id="collection-sort">
+    <button class="sort-tab active" data-sort="number">No.順</button>
+    <button class="sort-tab" data-sort="rarity">レアリティ順</button>
+  </div>
+
+  <div id="collection-list"></div>
+
+  <button id="reset-button">データリセット</button>
 
 </div>
 <div id="card-modal" style="display: none;">
   <div id="modal-content">
     <img id="modal-image" src="" alt="">
     <p id="modal-number"></p>
+    <p id="modal-reading"></p>
     <p id="modal-name"></p>
+    <p id="modal-description"></p>
   </div>
 </div>
   <script src="script.js"></script>
