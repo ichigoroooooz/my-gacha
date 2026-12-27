@@ -45,6 +45,13 @@ const characters = [
   { name: "アオイ", rarity: "SSR", image: "images/cards/43.png", description: "可愛いと言うと怒る。アオイちゃんと呼んでも怒る。" },
   { name: "イチゴロウ", rarity: "R", image: "images/cards/0.png" , description: "謎の生き物。苺郎のペット。"  }
 ];
+
+// カード裏面を先読み
+["R", "SR", "SSR"].forEach(function(rarity) {
+  const img = new Image();
+  img.src = "images/cards/back-" + rarity + ".png";
+});
+
 // 入手済みキャラクターの記録
 let collected = JSON.parse(localStorage.getItem("collected")) || [];
 // NEW!が付いているキャラクター
