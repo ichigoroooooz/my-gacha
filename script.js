@@ -216,7 +216,8 @@ document.getElementById("title-back").style.display = "block";
 const titleBack = document.getElementById("title-back");
 
 titleBack.addEventListener("click", function() {
-card.style.display = "none";
+  card.style.display = "none";
+  document.getElementById("collection-screen").style.display = "none";
 
 const outsideName = document.getElementById("outside-name");
 outsideName.textContent = "";
@@ -333,6 +334,7 @@ collectionOpen.addEventListener("click", function() {
   button.style.display = "none";
   collectionOpen.style.display = "none";
   collectionScreen.style.display = "block";
+    document.getElementById("title-back").style.display = "none";
   document.getElementById("gacha-logo").style.display = "none";
 
 const count = characters.filter(function(item) {
