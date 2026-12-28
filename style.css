@@ -319,10 +319,13 @@ margin-right: auto;
 @media (max-width: 600px) {
   #collection-list {
     grid-template-columns: repeat(3, 1fr);
-    gap: 2px
+    gap: 2px;
+  }
+
+  #gacha-button.title-button {
+    top: 0;
   }
 }
-
 /* 未入手カード */
 .collection-unknown {
   width: 95%;
